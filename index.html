@@ -169,6 +169,38 @@
       .final .cta { justify-content: flex-start; }
     }
 
+    /* About */
+    .about { display: grid; gap: 20px; }
+    @media (min-width: 860px) { .about { grid-template-columns: repeat(3, 1fr); } }
+    .about .card { background: var(--bg); box-shadow: none; }
+    .about ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .about li + li { margin-top: 4px; }
+    /* Screenshots */
+    .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: 20px; overflow-x: auto; padding: 4px 4px 16px; scroll-snap-type: x mandatory; }
+    @media (min-width: 1000px) { .gallery { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; } }
+    .gallery figure { margin: 0; scroll-snap-align: start; text-align: center; }
+    .gallery img { width: 100%; max-width: 220px; margin: 0 auto 12px; filter: drop-shadow(0 14px 24px rgba(11,74,43,.2)); }
+    .gallery figcaption { font-size: 14px; font-weight: 600; }
+    .gallery figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+    /* Requirements and version */
+    .specs { display: grid; gap: 16px; margin-top: 40px; }
+    @media (min-width: 720px) { .specs { grid-template-columns: 1fr 1fr; } }
+    .specs .card { box-shadow: none; border: 1px solid var(--line); }
+    .specs dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 15px; }
+    .specs dt { color: var(--muted); }
+    .specs dd { margin: 0; font-weight: 600; }
+    .after { margin-top: 16px; background: var(--green-tint); border-radius: 16px; padding: 16px 18px; font-size: 15px; }
+    /* Team */
+    .team { display: grid; gap: 20px; }
+    @media (min-width: 640px) { .team { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .team { grid-template-columns: repeat(4, 1fr); } }
+    .team .card { text-align: center; background: var(--bg); box-shadow: none; }
+    .avatar { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--green-dark); color: #fff; font-weight: 800; font-size: 24px; }
+    .team .role { color: var(--green); font-weight: 700; font-size: 14px; margin: 0 0 8px; }
+    .school { text-align: center; color: var(--muted); margin: 28px auto 0; max-width: 40em; font-size: 15px; }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--green-dark); }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; }
   </style>
@@ -178,10 +210,12 @@
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="/images/logo.png" alt="">RiceFlow</a>
       <nav class="links">
-        <a href="#benefits">Benefits</a>
-        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a href="#benefits">Features</a>
+        <a href="#screens">Screenshots</a>
         <a href="#install">Install</a>
-        <a href="#faq">Questions</a>
+        <a href="#team">Team</a>
+        <a href="#faq">Help</a>
       </nav>
       <a class="btn btn-green btn-small" href="https://github.com/microxxd300/rice_flow_frontend_app/releases/latest/download/RiceFlow.apk">Download App</a>
     </div>
@@ -222,10 +256,43 @@
       </div>
     </div>
 
+    <section id="about" class="path">
+      <div class="wrap">
+        <div class="head">
+          <span class="pill">About RiceFlow</span>
+          <h2>Location-based rice farming help for Panabo City</h2>
+          <p class="sub">RiceFlow is a GIS-based mobile app. It checks the land at your farm's exact spot, scores how well each rice variety fits it with a Rice Suitability Index (RSI), and guides you from seed to harvest.</p>
+        </div>
+        <div class="about">
+          <div class="card">
+            <h3>The problem</h3>
+            <p>Soil, flood risk and weather change from one plot to the next in Panabo City, but many farmers still follow the same planting plan for every field. The wrong variety or timing can mean lower yield and wasted seed and fertilizer.</p>
+          </div>
+          <div class="card">
+            <h3>What RiceFlow does</h3>
+            <ul>
+              <li>Checks soil, elevation, flood risk, rain and temperature for your farm pin</li>
+              <li>Ranks the rice varieties that fit your farm, with the reasons</li>
+              <li>Gives a PalayCheck planting, fertilizer and pest guide</li>
+              <li>Tracks your crop and harvest yield season after season</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Who it is for</h3>
+            <ul>
+              <li><strong>Rice farmers</strong> in Panabo City use the Android app</li>
+              <li><strong>Agriculturists</strong> check farms, varieties and rules on the admin website</li>
+              <li><strong>Administrators</strong> manage accounts, data and the activity log</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="benefits">
       <div class="wrap">
         <div class="head">
-          <span class="pill">Why RiceFlow</span>
+          <span class="pill">Features</span>
           <h2>Benefits of using RiceFlow</h2>
           <p class="sub">Made for rice farmers in Panabo City, Davao del Norte, using DA-PhilRice guides and real harvest data from the province.</p>
         </div>
@@ -307,7 +374,25 @@
       </div>
     </section>
 
-    <section id="install">
+    <section id="screens">
+      <div class="wrap">
+        <div class="head">
+          <span class="pill">Screenshots</span>
+          <h2>See the app</h2>
+          <p class="sub">Real screens from the RiceFlow Android app.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="/images/phone-welcome.webp" alt="Welcome screen with English, Filipino and Bisaya" width="600" height="1230" loading="lazy"><figcaption>Welcome<span>Pick your language</span></figcaption></figure>
+          <figure><img src="/images/phone-home.webp" alt="Home screen with the farm summary" width="600" height="1230" loading="lazy"><figcaption>Home<span>Your farm at a glance</span></figcaption></figure>
+          <figure><img src="/images/phone-farm.webp" alt="Farm map with the farm pinned in Panabo City" width="600" height="1230" loading="lazy"><figcaption>Farm check<span>Pin and check your land</span></figcaption></figure>
+          <figure><img src="/images/phone-guide.webp" alt="PalayCheck planting guide step" width="600" height="1230" loading="lazy"><figcaption>Planting guide<span>PalayCheck steps</span></figcaption></figure>
+          <figure><img src="/images/phone-progress.webp" alt="Crop progress with stage and expected harvest" width="600" height="1230" loading="lazy"><figcaption>Progress<span>Stage, harvest and yield</span></figcaption></figure>
+          <figure><img src="/images/phone-ai.webp" alt="GeoRice AI chat answering a rice question" width="600" height="1230" loading="lazy"><figcaption>GeoRice AI<span>Answers with sources</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="path">
       <div class="wrap">
         <div class="head">
           <span class="pill">Install</span>
@@ -324,14 +409,37 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
           <div>Only download RiceFlow from <strong>riceflow.me</strong>. If Google Play Protect shows a warning, tap <strong>More details → Install anyway</strong>. It shows this for apps that are not from the Play Store.</div>
         </div>
+        <div class="after"><strong>After installing:</strong> open RiceFlow from your home screen, pick your language, then tap <strong>Create account</strong>. Enter the 6-digit code we email you, add your farm on the map, and your rice varieties appear. Next time, open RiceFlow and log in with your email and password if it asks.</div>
+        <div class="specs">
+          <div class="card">
+            <h3>System requirements</h3>
+            <dl>
+              <dt>Phone</dt><dd>Android 7.0 or newer (no iPhone version yet)</dd>
+              <dt>Storage</dt><dd>About 300 MB free (the download is 117 MB)</dd>
+              <dt>Memory</dt><dd>2 GB RAM or more recommended</dd>
+              <dt>Internet</dt><dd>Mobile data or Wi-Fi</dd>
+              <dt>Other</dt><dd>Location (GPS) to pin your farm, and an email address for sign-up</dd>
+            </dl>
+          </div>
+          <div class="card">
+            <h3>Current version</h3>
+            <dl>
+              <dt>Version</dt><dd>1.0.2</dd>
+              <dt>Released</dt><dd>December 12, 2026</dd>
+              <dt>File</dt><dd>RiceFlow.apk (117 MB)</dd>
+              <dt>What's new</dt><dd>Email code at sign-up, own-password setup for new accounts, live notifications</dd>
+              <dt>All versions</dt><dd><a href="https://github.com/microxxd300/rice_flow_frontend_app/releases">Release notes</a></dd>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="faq" class="path">
+    <section id="faq">
       <div class="wrap">
         <div class="head">
-          <span class="pill">Questions</span>
-          <h2>Good to know</h2>
+          <span class="pill">Help</span>
+          <h2>Questions and troubleshooting</h2>
         </div>
         <div class="faq">
           <details><summary>Is RiceFlow free?</summary><p>Yes. RiceFlow is free to download and use.</p></details>
@@ -339,7 +447,27 @@
           <details><summary>Does it need internet?</summary><p>Yes. RiceFlow needs mobile data or Wi-Fi to check your farm, show the weather, save your logs and use GeoRice AI.</p></details>
           <details><summary>Where does the advice come from?</summary><p>The planting guide follows DA-PhilRice PalayCheck. GeoRice AI answers from DA-PhilRice rice booklets and shows the source page. For serious problems, also talk to your City Agriculture Office.</p></details>
           <details><summary>How do I update the app?</summary><p>Download it again from this page and install it. Your account and farm data stay saved.</p></details>
+          <details><summary>I did not get the 6-digit code.</summary><p>Check your Spam or Promotions folder for an email from noreply@riceflow.me. The sign-up code works for 30 minutes. If it still does not come, tap <strong>Send a new code</strong>.</p></details>
+          <details><summary>I forgot my password.</summary><p>On the Log in screen, tap <strong>Forgot password?</strong> and we will email you a code. If you cannot open your email, ask your agriculturist to reset it.</p></details>
+          <details><summary>It says "App not installed".</summary><p>Make sure you have about 300 MB free, then download the file again. If you installed RiceFlow from somewhere other than riceflow.me, uninstall that copy first.</p></details>
+          <details><summary>It says my pin is outside Panabo City.</summary><p>RiceFlow is for rice farms in Panabo City. Zoom in on the map and move the pin onto your farm.</p></details>
         </div>
+      </div>
+    </section>
+
+    <section id="team" class="path">
+      <div class="wrap">
+        <div class="head">
+          <span class="pill">Team</span>
+          <h2>The people behind RiceFlow</h2>
+        </div>
+        <div class="team">
+          <div class="card"><div class="avatar" aria-hidden="true">CD</div><h3>Chenybabes Dalogdug</h3><p class="role">Systems Analyst</p><p>Plans the work, assigns tasks and tracks progress so the project finishes on time.</p></div>
+          <div class="card"><div class="avatar" aria-hidden="true">KL</div><h3>Kurt Lumpayao</h3><p class="role">System Developer</p><p>Builds the mobile app, admin website and backend, the GIS checks and the suitability scoring.</p></div>
+          <div class="card"><div class="avatar" aria-hidden="true">LP</div><h3>Laiza Pueblo</h3><p class="role">Documentarian</p><p>Gathers the requirements and writes the project documents and user manual.</p></div>
+          <div class="card"><div class="avatar" aria-hidden="true">JD</div><h3>Jonilyn Dabalos</h3><p class="role">Project Adviser</p><p>Guides the team and makes sure the project meets academic and technical standards.</p></div>
+        </div>
+        <p class="school">Bachelor of Science in Information Technology · Institute of Computing, Davao del Norte State College (DNSC), Panabo City, Davao del Norte</p>
       </div>
     </section>
 
@@ -364,8 +492,19 @@
 
   <footer>
     <div class="wrap foot">
-      <div>© 2026 RiceFlow · A capstone project of Davao del Norte State College (DNSC), Panabo City</div>
-      <div>Guides based on DA-PhilRice PalayCheck</div>
+      <div>
+        <div><strong>RiceFlow</strong> · Version 1.0.2</div>
+        <div>© 2026 RiceFlow · A capstone project of Davao del Norte State College (DNSC), Panabo City</div>
+        <div>Guides based on DA-PhilRice PalayCheck</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#install">Install</a>
+        <a href="#faq">Help</a>
+        <a href="#team">Team</a>
+        <a href="https://admin.riceflow.me">Admin website</a>
+        <a href="https://github.com/microxxd300/rice_flow_frontend_app/issues">Report a problem</a>
+      </nav>
     </div>
   </footer>
 </body>

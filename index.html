@@ -52,13 +52,13 @@
     .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -.01em; }
     .brand img { width: 36px; height: 36px; border-radius: 10px; }
-    .links { display: none; gap: 30px; font-size: 15px; font-weight: 500; }
+    .links { display: none; gap: 24px; font-size: 15px; font-weight: 500; }
     .links a { text-decoration: none; color: var(--muted); }
     .links a:hover { color: var(--green-dark); }
-    @media (min-width: 860px) { .links { display: flex; } }
+    @media (min-width: 960px) { .links { display: flex; } }
 
     /* Buttons */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; padding: 13px 22px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .12s ease, background .12s ease; }
+    .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; padding: 13px 22px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .12s ease, background .12s ease; }
     .btn:active { transform: scale(.98); }
     .btn svg { width: 20px; height: 20px; flex: none; }
     .btn-green { background: var(--green-dark); color: #fff; }
@@ -182,6 +182,16 @@
     .gallery img { width: 100%; max-width: 220px; margin: 0 auto 12px; filter: drop-shadow(0 14px 24px rgba(11,74,43,.2)); }
     .gallery figcaption { font-size: 14px; font-weight: 600; }
     .gallery figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+    .webshots { display: grid; gap: 20px; margin-top: 44px; }
+    @media (min-width: 860px) { .webshots { grid-template-columns: repeat(3, 1fr); } }
+    .webshots figure { margin: 0; text-align: center; }
+    .webshots img { border-radius: 14px; border: 1px solid var(--line); margin-bottom: 12px; }
+    .webshots figcaption { font-size: 14px; font-weight: 600; }
+    .webshots figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+    /* Demo video */
+    .demo { background: var(--green-dark); color: #fff; }
+    .demo .sub { color: rgba(255,255,255,.82); }
+    .demo video { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 18px; background: var(--green-deep); }
     /* Requirements and version */
     .specs { display: grid; gap: 16px; margin-top: 40px; }
     @media (min-width: 720px) { .specs { grid-template-columns: 1fr 1fr; } }
@@ -213,6 +223,7 @@
         <a href="#about">About</a>
         <a href="#benefits">Features</a>
         <a href="#screens">Screenshots</a>
+        <a href="#demo">Demo</a>
         <a href="#install">Install</a>
         <a href="#team">Team</a>
         <a href="#faq">Help</a>
@@ -378,8 +389,8 @@
       <div class="wrap">
         <div class="head">
           <span class="pill">Screenshots</span>
-          <h2>See the app</h2>
-          <p class="sub">Real screens from the RiceFlow Android app.</p>
+          <h2>See RiceFlow</h2>
+          <p class="sub">Real screens from the farmers' Android app and the admin website for the agriculture staff.</p>
         </div>
         <div class="gallery">
           <figure><img src="/images/phone-welcome.webp" alt="Welcome screen with English, Filipino and Bisaya" width="600" height="1230" loading="lazy"><figcaption>Welcome<span>Pick your language</span></figcaption></figure>
@@ -389,6 +400,25 @@
           <figure><img src="/images/phone-progress.webp" alt="Crop progress with stage and expected harvest" width="600" height="1230" loading="lazy"><figcaption>Progress<span>Stage, harvest and yield</span></figcaption></figure>
           <figure><img src="/images/phone-ai.webp" alt="GeoRice AI chat answering a rice question" width="600" height="1230" loading="lazy"><figcaption>GeoRice AI<span>Answers with sources</span></figcaption></figure>
         </div>
+        <div class="webshots">
+          <figure><img src="/images/web-dashboard.webp" alt="Admin website dashboard with the crops at each stage" width="1200" height="675" loading="lazy"><figcaption>Season dashboard<span>For administrators and validators</span></figcaption></figure>
+          <figure><img src="/images/web-varieties.webp" alt="Admin website list of rice varieties" width="1200" height="675" loading="lazy"><figcaption>Rice varieties<span>For administrators and validators</span></figcaption></figure>
+          <figure><img src="/images/web-activity.webp" alt="Admin website activity log with search and filters" width="1200" height="675" loading="lazy"><figcaption>Activity log<span>For administrators</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="demo">
+      <div class="wrap">
+        <div class="head">
+          <span class="pill">Demo video</span>
+          <h2>Watch how RiceFlow works</h2>
+          <p class="sub">From sign-up to harvest in 6 minutes, with the admin website too.</p>
+        </div>
+        <video controls preload="none" playsinline poster="/images/demo-poster.webp">
+          <source src="/docs/RiceFlow_DemoVideo.mp4" type="video/mp4">
+          <a href="/docs/RiceFlow_DemoVideo.mp4">Download the demo video</a>
+        </video>
       </div>
     </section>
 
@@ -440,6 +470,8 @@
         <div class="head">
           <span class="pill">Help</span>
           <h2>Questions and troubleshooting</h2>
+          <p class="sub">The user manual explains every screen step by step, with pictures.</p>
+          <p><a class="btn btn-green" href="/docs/RiceFlow_UserManual.pdf" target="_blank" rel="noopener">User manual (PDF, 8 MB)</a></p>
         </div>
         <div class="faq">
           <details><summary>Is RiceFlow free?</summary><p>Yes. RiceFlow is free to download and use.</p></details>
@@ -500,6 +532,8 @@
       <nav aria-label="Footer">
         <a href="#about">About</a>
         <a href="#install">Install</a>
+        <a href="#demo">Demo video</a>
+        <a href="/docs/RiceFlow_UserManual.pdf">User manual</a>
         <a href="#faq">Help</a>
         <a href="#team">Team</a>
         <a href="https://admin.riceflow.me">Admin website</a>
